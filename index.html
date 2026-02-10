@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres ser mi Valentine?</title>
+
+  <!-- MUY IMPORTANTE para responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fuente pixel -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9aa2, #ffc3d1, #cdb4db);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      z-index: 10;
+      background: #fff;
+      border-radius: 22px;
+      padding: clamp(16px, 4vw, 32px);
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      border: 5px solid #ff5c8a;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+      animation: pop 0.8s ease;
+      position: relative;
+    }
+    #slideshow {
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      border: 4px solid #ff8fab;
+    }
+
+    h1 {
+      color: #ff3f6f;
+      font-size: clamp(12px, 4vw, 16px);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: clamp(10px, 3.5vw, 12px);
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 22px;
+      min-width: 120px;
+      border: none;
+      border-radius: 12px;
+      font-size: clamp(10px, 3.5vw, 14px);
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.3);
+      transition: all 0.15s ease;
+    }
+
+    button:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+    }
+
+    .yes {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .no {
+      background: #F44336;
+      color: white;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .hearts {
+      position: absolute;
+      font-size: clamp(18px, 5vw, 24px);
+      animation: float 4s infinite ease-in-out;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Ajustes EXTRA para pantallas pequeñas */
+    @media (max-width: 480px) {
+      .buttons {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA 1 -->
+  <div class="card" id="questionCard">
+    <img id="slideshow" src="./images/beach.jpeg" alt="Nosotros 💕">
+
+    <h1>¿Quieres ser mi Valentine? 💘</h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="accept()">SI 💖</button>
+      <button class="no" onmouseover="moveNo()" ontouchstart="moveNo()">NO 😢</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2 -->
+  <div class="card hidden" id="thanksCard" style="padding-bottom: 40px;">
+    <h1>¡AHHHHHHHH QUE EMOCIOOOOON! 💕</h1>
+
+    <p style="font-size: 12px; color:#444; margin-top:20px;">
+      TE AMOOOO MI AMOOOOR
+      <br><br>
+      GRACIAS por existirrr, me haces muy feliz.
+      <br><br>
+      Mi guatonsitaaaa💖
+    </p>
+
+    <div class="hearts" style="margin-top:0px;margin-left: 80px;">
+      💗 💖 💘 💞 💝
+    </div>
+  </div>
+
+  <!-- Corazones -->
+  <!-- Corazones flotantes -->
+  <span class="hearts" style="top:10%; left:10%;">💗</span>
+  <span class="hearts" style="top:20%; right:5%;">💖</span>
+  <span class="hearts" style="bottom:15%; left:15%;">💘</span>
+  <span class="hearts" style="bottom:10%; right:20%;">💞</span>
+
+  <span class="hearts" style="top:30%; left:5%;">💗</span>
+  <span class="hearts" style="top:35%; right:12%;">💖</span>
+  <span class="hearts" style="bottom:30%; left:8%;">💘</span>
+  <span class="hearts" style="bottom:25%; right:15%;">💞</span>
+
+  <span class="hearts" style="top:50%; left:10%;">💗</span>
+  <span class="hearts" style="top:55%; right:5%;">💖</span>
+  <span class="hearts" style="bottom:45%; left:18%;">💘</span>
+  <span class="hearts" style="bottom:40%; right:10%;">💞</span>
+
+  <span class="hearts" style="top:70%; left:6%;">💗</span>
+  <span class="hearts" style="top:75%; right:14%;">💖</span>
+  <span class="hearts" style="bottom:60%; left:12%;">💘</span>
+  <span class="hearts" style="bottom:55%; right:18%;">💞</span>
+  <script>
+    const images = [
+      "./images/beach.jpeg",
+      "./images/calavera.jpeg",
+      "./images/cena.jpeg",
+      "./images/parque.jpeg"
+    ];
+
+    let currentIndex = 0;
+    const slideshow = document.getElementById("slideshow");
+
+    setInterval(() => {
+      slideshow.style.opacity = 0;
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        slideshow.src = images[currentIndex];
+        slideshow.style.opacity = 1;
+      }, 800);
+    }, 3000); // cambia cada 3 segundos
+  </script>
+  <script>
+    function accept() {
+      document.getElementById("questionCard").classList.add("hidden");
+      document.getElementById("thanksCard").classList.remove("hidden");
+    }
+
+    function moveNo() {
+      const noBtn = document.querySelector(".no");
+      const x = Math.random() * 160 - 80;
+      const y = Math.random() * 160 - 80;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+
+</body>
+</html>
